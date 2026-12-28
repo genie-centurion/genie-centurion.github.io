@@ -177,3 +177,72 @@ body {
 .col {
   text-align: center;
 }
+
+/* Keep each name and its contribution marks together on narrow screens. */
+.paper-header .publication-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .3rem 1.25rem;
+  max-width: 56rem;
+  margin: 0 auto .9rem;
+}
+.paper-header .publication-authors a { color: #1474b4 !important; }
+.paper-header .author-notes { margin: 0; color: #495057; }
+.paper-header .publication-title img { width: 1.45em; }
+.paper-header .paper-subtitle {
+  display: block;
+  max-width: 28em;
+  margin: .25em auto 0;
+  text-wrap: balance;
+  font-size: .76em;
+  font-weight: 400;
+}
+.paper-header .author-notes span { display: inline-block; margin-left: .6rem; }
+@media (max-width: 480px) {
+  .paper-header .publication-links { display: flex; flex-wrap: wrap; gap: .3rem; justify-content: center; }
+  .paper-header .publication-links .button { padding: 0 .8em; font-size: .82rem; }
+  .paper-header .author-notes strong { display: block; }
+  .paper-header .publication-authors.is-size-5 { font-size: .95rem !important; }
+}
+@media (max-width: 768px) {
+  .paper-header .publication-title.title { font-size: clamp(1.75rem, 7vw, 2.3rem); }
+  .paper-header .publication-authors.is-size-5 {
+    font-size: 1rem !important;
+    gap: .25rem .85rem;
+  }
+  .paper-header .author-notes { font-size: .9rem; }
+  .paper-header .button { font-size: .875rem; }
+}
+
+/* Paper overview and the full, always-visible author abstract. */
+.paper-header .hero-body { padding: 2.25rem 1rem .5rem; }
+.paper-header .publication-title.title { margin-bottom: 1.25rem !important; }
+.paper-intro, .paper-abstract {
+  width: min(calc(100% - 3rem), 60rem);
+  margin: 0 auto;
+  line-height: 1.65;
+  color: #344256;
+}
+.paper-intro { text-align: center; }
+.paper-intro h2, .paper-abstract h2 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: #202d40;
+  line-height: 1.35;
+  text-wrap: balance;
+  margin: 0 0 .5rem;
+}
+.paper-intro p, .paper-abstract p { margin: 0; }
+.paper-intro > p { text-wrap: pretty; }
+.paper-abstract { margin: 1rem auto 2rem; border-top: 1px solid #dfe6ed; padding-top: 1rem; }
+.paper-abstract h2 { text-align: center; }
+#BibTeX pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#BibTeX code { white-space: inherit; }
+@media (max-width: 768px) {
+  .paper-header .hero-body { padding-top: 1.5rem; }
+  .paper-intro, .paper-abstract { width: calc(100% - 2.5rem); }
+  .paper-intro p { text-align: left; }
+  .paper-intro h2 { font-size: 1.12rem; }
+  #BibTeX pre { padding: 1rem !important; font-size: .78rem !important; }
+}
